@@ -1,0 +1,31 @@
+package stepDefinitions;
+
+import utilities.DriverManager;
+import io.cucumber.java.en.And;
+import io.cucumber.java.en.Given;
+import org.junit.Assert;
+import pages.LoginPage;
+
+public class LoginSteps {
+    LoginPage loginPage = new LoginPage(DriverManager.getDriver());
+
+    @Given("I set the user name text box with {string}")
+    public void setUserName(String userName){
+        loginPage.setUserNameTextBox(userName);
+    }
+
+    @And("I set the password text box with {string}")
+    public void setPassword(String password){
+        loginPage.setPasswordTextBox(password);
+    }
+
+    @And("I click on the login button")
+    public void clickOnLogin(){
+        loginPage.clickOnLoginButton();
+    }
+
+    @And("A error message that says {string} should be displayed")
+    public void verifyErrorMessage(String message){
+        Assert.assertTrue(loginPage.errorMessageIsDisplayed(message));
+    }
+}
